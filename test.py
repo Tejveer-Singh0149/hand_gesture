@@ -55,38 +55,38 @@ while cap.isOpened():
         ring   = finger_state(lm, 16, 14, 13)
         pinky  = finger_state(lm, 20, 18, 17)
 
-        # Thumb (simple left/right logic)
+        # Thumb
         thumb_out = lm[4].x > lm[3].x
 
         # ================= GESTURE PRIORITY =================
 
-        # ✋ HELLO → all fingers straight
+        # HELLO 
         if index == middle == ring == pinky == 1 and thumb_out:
             gesture = "Hello"
 
-        # 🤘 ROCK AND ROLL → index + pinky straight
+        # ROCK AND ROLL 
         elif index == 1 and pinky == 1 and middle == ring == 0:
             gesture = "Rock and Roll"
 
         # ================= ALPHABETS =================
 
-        # B → all straight, thumb folded
+        # B
         elif index == middle == ring == pinky == 1 and not thumb_out:
             gesture = "B"
 
-        # C → all curved
+        # C 
         elif index == middle == ring == pinky == 2:
             gesture = "C"
 
-        # A → all folded, thumb outside
+        # A 
         elif index == middle == ring == pinky == 0 and thumb_out:
             gesture = "A"
 
-        # D → index straight, others folded
+        # D
         elif index == 1 and middle == ring == pinky == 0:
             gesture = "D"
 
-        # E → all folded, thumb inside
+        # E 
         elif index == middle == ring == pinky == 0 and not thumb_out:
             gesture = "E"
 
@@ -101,3 +101,4 @@ while cap.isOpened():
 
 cap.release()
 cv2.destroyAllWindows()
+
